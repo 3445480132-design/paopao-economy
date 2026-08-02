@@ -2,442 +2,144 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>泡泡经济 — 游戏策划案</title>
 <style>
-  :root {
-    --bg: #faf9f7;
-    --card: #ffffff;
-    --text: #2c2c2c;
-    --muted: #888888;
-    --accent: #1a56db;
-    --gold: #c8a24a;
-    --border: #e8e5e0;
-    --code-bg: #f5f4f1;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
-    line-height: 1.8;
-    font-size: 15px;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-    color: white;
-    text-align: center;
-    padding: 80px 24px 56px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -50%; left: -50%;
-    width: 200%; height: 200%;
-    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.04) 0%, transparent 50%),
-                radial-gradient(circle at 70% 60%, rgba(200,162,74,0.08) 0%, transparent 50%);
-    pointer-events: none;
-  }
-  .hero-title { font-size: 42px; font-weight: 700; letter-spacing: 4px; position: relative; }
-  .hero-subtitle { font-size: 16px; color: rgba(255,255,255,0.6); margin-top: 12px; font-weight: 300; }
-  .hero-meta { margin-top: 28px; font-size: 13px; color: rgba(255,255,255,0.45); position: relative; }
-  .hero-line { width: 48px; height: 2px; background: var(--gold); margin: 24px auto 0; border-radius: 1px; }
-
-  /* ── CONTENT ── */
-  .container {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 40px 24px 80px;
-  }
-
-  h1.chapter-title {
-    font-size: 24px;
-    color: #1a1a2e;
-    margin: 48px 0 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--border);
-  }
-  h2.section-title {
-    font-size: 18px;
-    color: #2c3e50;
-    margin: 32px 0 12px;
-    padding-left: 12px;
-    border-left: 3px solid var(--accent);
-  }
-  h3.subsection-title {
-    font-size: 15px;
-    color: #555;
-    margin: 20px 0 8px;
-  }
-
-  p { margin: 10px 0; }
-  li {
-    margin: 4px 0 4px 20px;
-    list-style: disc;
-    color: #444;
-  }
-
-  .doc-info {
-    background: var(--code-bg);
-    padding: 12px 18px;
-    border-radius: 6px;
-    font-size: 13.5px;
-    color: #666;
-    margin: 8px 0 20px;
-  }
-  .caption {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    margin: 6px 0 16px;
-  }
-
-  /* ── TABLES ── */
-  .table-wrapper {
-    overflow-x: auto;
-    margin: 20px 0;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .data-table th {
-    background: #f5f4f1;
-    color: #444;
-    font-weight: 600;
-    padding: 10px 12px;
-    text-align: left;
-    border-bottom: 2px solid #ddd;
-    white-space: nowrap;
-  }
-  .data-table td {
-    padding: 8px 12px;
-    border-bottom: 1px solid #eee;
-    vertical-align: top;
-  }
-  .data-table tr:last-child td { border-bottom: none; }
-  .data-table tr:hover td { background: #faf9f7; }
-
-  /* ── DIAGRAM EMBED ── */
-  .diagram-frame {
-    width: 100%;
-    height: 700px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: white;
-    margin: 16px 0;
-  }
-
-  /* ── IMAGE ── */
-  .content-image {
-    max-width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
-    margin: 16px 0;
-    display: block;
-  }
-
-  /* ── BADGE ── */
-  .info-badge {
-    display: inline-block;
-    background: #e8f0fe;
-    color: #1a56db;
-    padding: 2px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-right: 6px;
-  }
-
-  /* ── COUNTER ── */
-  .visit-counter {
-    text-align: center;
-    margin-top: 60px;
-    padding: 32px 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .counter-num {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--accent);
-    display: block;
-  }
-
-  /* ── NAV ── */
-  .top-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(250,249,247,0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    padding: 10px 0;
-    font-size: 13px;
-  }
-  .top-nav a {
-    color: #555;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .top-nav a:hover { color: var(--accent); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 600px) {
-    .container { padding: 24px 16px 60px; }
-    .hero-title { font-size: 28px; }
-    .top-nav { gap: 12px; font-size: 11px; }
-  }
+:root{--bg:#faf9f7;--card:#fff;--text:#2c2c2c;--muted:#888;--accent:#1a56db;--gold:#c8a24a;--border:#e8e5e0;--code-bg:#f5f4f1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;line-height:1.8;font-size:15px}
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;text-align:center;padding:80px 24px 56px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,0.04) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(200,162,74,0.08) 0%,transparent 50%);pointer-events:none}
+.hero-title{font-size:42px;font-weight:700;letter-spacing:4px;position:relative}
+.hero-subtitle{font-size:16px;color:rgba(255,255,255,0.6);margin-top:12px;font-weight:300}
+.hero-meta{margin-top:28px;font-size:13px;color:rgba(255,255,255,0.45);position:relative}
+.hero-line{width:48px;height:2px;background:var(--gold);margin:24px auto 0;border-radius:1px}
+.container{max-width:820px;margin:0 auto;padding:40px 24px 80px}
+h1.chapter-title{font-size:24px;color:#1a1a2e;margin:48px 0 20px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+h2.section-title{font-size:18px;color:#2c3e50;margin:32px 0 12px;padding-left:12px;border-left:3px solid var(--accent)}
+h3.subsection-title{font-size:15px;color:#555;margin:20px 0 8px}
+p{margin:10px 0}
+li{margin:4px 0 4px 20px;list-style:disc;color:#444}
+.doc-info{background:var(--code-bg);padding:12px 18px;border-radius:6px;font-size:13.5px;color:#666;margin:8px 0 20px}
+.caption{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 16px}
+.table-wrapper{overflow-x:auto;margin:20px 0;border-radius:8px;border:1px solid var(--border)}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:#f5f4f1;color:#444;font-weight:600;padding:10px 12px;text-align:left;border-bottom:2px solid #ddd;white-space:nowrap}
+.data-table td{padding:8px 12px;border-bottom:1px solid #eee;vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:#faf9f7}
+.img-wrapper{text-align:center;margin:20px 0}
+.content-image{max-width:100%;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.10);display:inline-block}
+.top-nav{position:sticky;top:0;z-index:100;background:rgba(250,249,247,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;justify-content:center;gap:24px;padding:10px 0;font-size:13px}
+.top-nav a{color:#555;text-decoration:none;transition:color 0.2s}
+.top-nav a:hover{color:var(--accent)}
+.visit-counter{text-align:center;margin-top:60px;padding:32px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.counter-num{font-size:28px;font-weight:700;color:var(--accent);display:block}
+@media(max-width:600px){.container{padding:24px 16px 60px}.hero-title{font-size:28px}.top-nav{gap:12px;font-size:11px}}
 </style>
 </head>
 <body>
 
-<!-- ═══ HERO ═══ -->
 <header class="hero">
-  <h1 class="hero-title">泡泡经济</h1>
-  <p class="hero-subtitle">Bubble Fortune — 戳泡泡纸增量游戏 · 游戏策划案</p>
-  <div class="hero-line"></div>
-  <p class="hero-meta">版本 V1.0 &nbsp;·&nbsp; 唐旭康 &nbsp;·&nbsp; 2026年7月23日 &nbsp;·&nbsp; 求职作品</p>
+<h1 class="hero-title">泡泡经济</h1>
+<p class="hero-subtitle">Bubble Fortune — 戳泡泡纸增量游戏 · 游戏策划案</p>
+<div class="hero-line"></div>
+<p class="hero-meta">版本 V1.0 &nbsp;·&nbsp; 唐旭康 &nbsp;·&nbsp; 2026年7月23日 &nbsp;·&nbsp; 求职作品</p>
 </header>
 
-<!-- ═══ STICKY NAV ═══ -->
 <nav class="top-nav">
-  <a href="#overview">系统介绍</a>
-  <a href="#systems">系统概述</a>
-  <a href="#design">详细设计</a>
-  <a href="#art">美术需求</a>
-  <a href="#tech">程序需求</a>
-  <a href="#numbers">数值配置</a>
-  <a href="#narrative">隐含叙事</a>
-  <a href="#flow">流程图</a>
+<a href="#overview">系统介绍</a>
+<a href="#systems">系统概述</a>
+<a href="#design">详细设计</a>
+<a href="#art">美术需求</a>
+<a href="#tech">程序需求</a>
+<a href="#numbers">数值配置</a>
+<a href="#narrative">隐含叙事</a>
 </nav>
 
-<!-- ═══ MAIN CONTENT ═══ -->
 <main class="container">
 
-  <!-- ── 文档信息 ── -->
-  <p class="doc-info">本文档为《泡泡经济》（Bubble Fortune）的游戏策划案。文档面向程序、美术等开发人员，描述游戏的具体功能实现方式。</p>
+<p class="doc-info">本文档为《泡泡经济》（Bubble Fortune）的游戏策划案。文档面向程序、美术等开发人员，描述游戏的具体功能实现方式。</p>
 
-  <!-- ═══ 一、系统介绍 ═══ -->
-  <section id="overview">
-  <h1 class="chapter-title">一、系统介绍</h1>
+<!-- ═══ 一、系统介绍 ═══ -->
+<section id="overview">
+<h1 class="chapter-title">一、系统介绍</h1>
 
-  <h2 class="section-title">1.1 系统定位</h2>
-  <p>《泡泡经济》是一款以戳破泡泡纸为核心操作的增量游戏（Incremental Game）。玩家点击泡泡使其爆裂，获得解压值，用解压值解锁新的戳泡手段和升级技能树——从一根手指开始，数值指数级增长，从手动戳泡到全屏连锁爆破。游戏的核心乐趣在于"物理满足感"：每一次点击转化为可视可听的爆破——泡泡碎裂的粒子、清脆的破裂声、连锁爆炸的视觉冲击——让数值增长拥有了传统增量游戏不具备的物理实感。</p>
+<h2 class="section-title">1.1 系统定位</h2>
+<p>《泡泡经济》是一款以戳破泡泡纸为核心操作的增量游戏（Incremental Game）。玩家点击泡泡使其爆裂，获得解压值，用解压值解锁新的戳泡手段和升级技能树——从一根手指开始，数值指数级增长，从手动戳泡到全屏连锁爆破。游戏的核心乐趣在于"物理满足感"：每一次点击转化为可视可听的爆破——泡泡碎裂的粒子、清脆的破裂声、连锁爆炸的视觉冲击——让数值增长拥有了传统增量游戏不具备的物理实感。</p>
 
-  <h2 class="section-title">1.2 设计目的</h2>
-  <p>核心目的：将"戳泡泡纸"这一普遍存在的解压行为，转化为一个轻松但有厚度、能一口气玩到底的增量游戏体验。</p>
-  <p>体验目的：为玩家提供放松出口——不需要复杂操作即可获得即时满足感。</p>
-  <p>循环目的：核心循环极简——戳泡获得解压值，解锁更强的戳泡手段，触发更密集的爆破、更大的数字、更华丽的连锁反应。戳破泡泡本身就是驱动力。</p>
+<h2 class="section-title">1.2 设计目的</h2>
+<p>核心目的：将"戳泡泡纸"这一普遍存在的解压行为，转化为一个轻松但有厚度、能一口气玩到底的增量游戏体验。</p>
+<p>体验目的：为玩家提供放松出口——不需要复杂操作即可获得即时满足感。</p>
+<p>循环目的：核心循环极简——戳泡获得解压值，解锁更强的戳泡手段，触发更密集的爆破、更大的数字、更华丽的连锁反应。戳破泡泡本身就是驱动力。</p>
 
-  <h2 class="section-title">1.3 用户体验</h2>
-  <p>玩家打开游戏 → 看到一张基础的泡泡纸，上面整齐排列着半透明泡泡 → 手指戳上去 → "噗！"泡泡碎裂，解压值数字跳出。配合清脆的爆破音效与泡泡碎裂的粒子动画，为玩家提供纯粹的即时解压体验。</p>
-  <p>随着解压值累积，戳泡方式沿两个方向进化：操作层面，从逐个点击到划屏横扫，作用范围和效率逐步提升；道具层面，各类戳泡工具逐步解锁，各有不同的攻击方式和特殊效果。每个道具有5级技能树。解压值既是消费资源，也有累计统计追踪总获得量。</p>
-  <p>同时，解锁道具时会触发主角的只言片语，碎片式的隐含叙事贯穿始终，在爽感之外为玩家提供一层情感体验。</p>
-  <p>核心体验弧线：</p>
-  <li>初期（0-30分钟）：家里的书桌，手指逐个戳泡，感受纯粹的爆破手感</li>
-  <li>成长期（30分钟-3小时）：解锁首批道具，点亮技能树，体验数字飞涨</li>
-  <li>策略期（3-7小时）：切换桌面搭配流派，多道具并行，发掘联动效果</li>
-  <li>后期（7-10小时）：全道具解锁，全屏清场级连锁爆破，从"戳一个"到"一键清屏"</li>
+<h2 class="section-title">1.3 用户体验</h2>
+<p>玩家打开游戏 → 看到一张基础的泡泡纸，上面整齐排列着半透明泡泡 → 手指戳上去 → "噗！"泡泡碎裂，解压值数字跳出。配合清脆的爆破音效与泡泡碎裂的粒子动画，为玩家提供纯粹的即时解压体验。</p>
+<p>随着解压值累积，戳泡方式沿两个方向进化：操作层面，从逐个点击到划屏横扫，作用范围和效率逐步提升；道具层面，各类戳泡工具逐步解锁，各有不同的攻击方式和特殊效果。每个道具有5级技能树。解压值既是消费资源，也有累计统计追踪总获得量。</p>
+<p>同时，解锁道具时会触发主角的只言片语，碎片式的隐含叙事贯穿始终，在爽感之外为玩家提供一层情感体验。</p>
+<p>核心体验弧线：</p>
+<li>初期（0-30分钟）：家里的书桌，手指逐个戳泡，感受纯粹的爆破手感</li>
+<li>成长期（30分钟-3小时）：解锁首批道具，点亮技能树，体验数字飞涨</li>
+<li>策略期（3-7小时）：切换桌面搭配流派，多道具并行，发掘联动效果</li>
+<li>后期（7-10小时）：全道具解锁，全屏清场级连锁爆破，从"戳一个"到"一键清屏"</li>
 
-  <h2 class="section-title">1.4 隐含叙事</h2>
-  <p>《泡泡经济》不设过场动画与剧情文本。主角无名、无形象、无年龄标记。叙事通过戳泡间隙的只言片语完成——解锁道具时回溯一段记忆，解压值达标时冒出一句心里话，换泡泡纸时轻轻感叹一句。碎片各自独立，合起来拼出一个人从童年到终老的模样。</p>
-  <p>叙事由五条触发线交叠：道具解锁回溯过去，解压值里程碑标记当下，换泡泡纸标记进度，通关触发终章，二周目触发回响。共23个碎片。</p>
-  </section>
+<h2 class="section-title">1.4 隐含叙事</h2>
+<p>《泡泡经济》不设过场动画与剧情文本。主角无名、无形象、无年龄标记。叙事通过戳泡间隙的只言片语完成——解锁道具时回溯一段记忆，解压值达标时冒出一句心里话，换泡泡纸时轻轻感叹一句。碎片各自独立，合起来拼出一个人从童年到终老的模样。</p>
+<p>叙事由五条触发线交叠：道具解锁回溯过去，解压值里程碑标记当下，换泡泡纸标记进度，通关触发终章，二周目触发回响。共23个碎片。</p>
+</section>
 
-  <!-- ═══ 二、系统概述 ═══ -->
-  <section id="systems">
-  <h1 class="chapter-title">二、系统概述</h1>
+<!-- ═══ 二、系统概述 ═══ -->
+<section id="systems">
+<h1 class="chapter-title">二、系统概述</h1>
 
-  <h2 class="section-title">2.1 系统简要介绍</h2>
-  <p>《泡泡经济》包含以下核心功能模块：</p>
-  <li>戳泡核心循环：点击泡泡 → 泡泡爆炸 → 获得解压值 → 购买道具和升级 → 更多解压值</li>
-  <li>道具系统：10种戳泡道具，覆盖5种流派。每个道具5级技能树，纯购买解锁</li>
-  <li>泡泡纸：游戏核心载体——每一张泡泡纸就是玩家面前的"戳泡面板"。戳破膜上的泡泡获得解压值，一张膜戳完后换下一张。不同泡泡纸属性不同（产出基数/泡泡密度/特殊泡泡率），越好的膜收益越高</li>
-  <li>泡泡类型系统：8种稀有度泡泡（普通→虚空），不同外观、倍率、特殊行为。每种泡泡概率可单独升级</li>
-  <li>连锁爆炸系统：戳泡产生爆炸波波及相邻泡泡，形成链式反应</li>
-  <li>Combo/狂热系统：连续戳泡累积连击，触发"狂热模式"全产出×10。Combo收益可升级</li>
-  <li>桌面系统：5张桌面沿人生轨迹递进（书桌→课桌→办公桌→电脑桌→宇宙台），每张桌面泡泡分布不同，搭配不同流派</li>
-  <li>换泡泡纸系统：戳完一张→换下一张，进度标记+轻量叙事</li>
-  <li>成就系统：10个成就，分里程碑/收集两类，每个代表有意义的节点</li>
-  </section>
+<h2 class="section-title">2.1 系统简要介绍</h2>
+<p>《泡泡经济》包含以下核心功能模块：</p>
+<li>戳泡核心循环：点击泡泡 → 泡泡爆炸 → 获得解压值 → 购买道具和升级 → 更多解压值</li>
+<li>道具系统：10种戳泡道具，覆盖5种流派。每个道具5级技能树，纯购买解锁</li>
+<li>泡泡纸：游戏核心载体——每一张泡泡纸就是玩家面前的"戳泡面板"。戳破膜上的泡泡获得解压值，一张膜戳完后换下一张。不同泡泡纸属性不同（产出基数/泡泡密度/特殊泡泡率），越好的膜收益越高</li>
+<li>泡泡类型系统：8种稀有度泡泡（普通→虚空），不同外观、倍率、特殊行为。每种泡泡概率可单独升级</li>
+<li>连锁爆炸系统：戳泡产生爆炸波波及相邻泡泡，形成链式反应</li>
+<li>Combo/狂热系统：连续戳泡累积连击，触发"狂热模式"全产出×10。Combo收益可升级</li>
+<li>桌面系统：5张桌面沿人生轨迹递进（书桌→课桌→办公桌→电脑桌→宇宙台），每张桌面泡泡分布不同，搭配不同流派</li>
+<li>换泡泡纸系统：戳完一张→换下一张，进度标记+轻量叙事</li>
+<li>成就系统：10个成就，分里程碑/收集两类，每个代表有意义的节点</li>
 
-  <!-- ═══ 三、详细设计说明 ═══ -->
-  <section id="design">
-  <h1 class="chapter-title">三、详细设计说明</h1>
+<h2 class="section-title">2.2 系统整体框架</h2>
+<div class="img-wrapper"><img class="content-image" src="images/diagram_system.png" alt="系统整体框架图" loading="lazy"></div>
+<h2 class="section-title">2.3 用户体验流程</h2>
+<p>首次用户体验流程</p>
+<div class="img-wrapper"><img class="content-image" src="images/diagram_flow.png" alt="用户体验流程图" loading="lazy"></div>
+</section>
 
-  <h2 class="section-title">3.1 界面设计</h2>
-  <p>游戏包含两个核心界面：启动时的标题界面，以及进入游戏后的游玩主界面。两者共用同一张桌面背景和画风，保持视觉一致性。</p>
+<!-- ═══ 三、详细设计说明 ═══ -->
+<section id="design">
+<h1 class="chapter-title">三、详细设计说明</h1>
 
-  <h3 class="subsection-title">3.1.1 标题界面</h3>
-  <p>玩家首次启动游戏看到的画面。展示游戏标题和核心视觉元素，提供开始入口。默认桌面为"家里的书桌"。</p>
+<h2 class="section-title">3.1 界面设计</h2>
+<p>游戏包含两个核心界面：启动时的标题界面，以及进入游戏后的游玩主界面。两者共用同一张桌面背景和画风，保持视觉一致性。</p>
 
-  <h3 class="subsection-title">3.1.2 游玩主界面</h3>
-  <p>点击"开始游戏"后进入。玩家在此界面完成所有戳泡操作和系统交互，无需切换到其他全屏界面（技能树除外）。界面极度精简，核心区域留给泡泡纸。</p>
+<h3 class="subsection-title">3.1.1 标题界面</h3>
+<p>玩家首次启动游戏看到的画面。展示游戏标题和核心视觉元素，提供开始入口。默认桌面为"家里的书桌"。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_title.png" alt="标题界面" loading="lazy"></div>
+<h3 class="subsection-title">3.1.2 游玩主界面</h3>
+<p>点击"开始游戏"后进入。玩家在此界面完成所有戳泡操作和系统交互，无需切换到其他全屏界面（技能树除外）。界面极度精简，核心区域留给泡泡纸。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_gameplay.png" alt="游玩主界面" loading="lazy"></div>
+<h3 class="subsection-title">3.1.3 技能树界面</h3>
+<p>点击主界面右侧面板的"技能树"tab后，全屏切换到技能树界面。这是玩家查看和升级所有技能的独立界面，不与桌面/泡泡纸共用背景——采用深色独立背景，营造"深夜钻研技能"的氛围。</p>
+<p>界面布局为左右两栏（约6:4），所有升级以"横向线性节点链"展示——每条链从左到右5个菱形节点，用细线串联。所有升级链均为5级，第5个节点（最右端）是终极技能，比前4个稍大一圈+金色发光边框。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_skilltree.png" alt="技能树界面" loading="lazy"></div>
+<h2 class="section-title">3.2 视觉设计规范</h2>
+<p>为保证所有界面画风和交互一致性，定义以下全局视觉规范。所有功能面板沿用同一套配色和组件样式。</p>
+<p>右侧面板交互：面板固定在画面右侧（宽约270px），顶部商店/技能树两个纯图标tab。当前选中商店tab时，面板内从上到下排列泡泡纸、道具、桌面三个可展开区块——点击区块标题展开/折叠，内容在面板内纵向滚动。点击技能树tab则全屏切换到技能树界面。面板始终可见，不遮挡气泡膜主体区域。</p>
 
-  <h3 class="subsection-title">3.1.3 技能树界面</h3>
-  <p>点击主界面右侧面板的"技能树"tab后，全屏切换到技能树界面。这是玩家查看和升级所有技能的独立界面，不与桌面/泡泡纸共用背景——采用深色独立背景，营造"深夜钻研技能"的氛围。</p>
-  <p>界面布局为左右两栏（约6:4），所有升级以"横向线性节点链"展示——每条链从左到右5个菱形节点，用细线串联。所有升级链均为5级，第5个节点（最右端）是终极技能，比前4个稍大一圈+金色发光边框。</p>
+<h2 class="section-title">3.3 详细功能说明</h2>
 
-  <h2 class="section-title">3.2 视觉设计规范</h2>
-  <p>为保证所有界面画风和交互一致性，定义以下全局视觉规范。所有功能面板沿用同一套配色和组件样式。</p>
-  <p>右侧面板交互：面板固定在画面右侧（宽约270px），顶部商店/技能树两个纯图标tab。当前选中商店tab时，面板内从上到下排列泡泡纸、道具、桌面三个可展开区块——点击区块标题展开/折叠，内容在面板内纵向滚动。点击技能树tab则全屏切换到技能树界面。面板始终可见，不遮挡气泡膜主体区域。</p>
+<h3 class="subsection-title">3.3.1 戳泡核心操作</h3>
+<p>操作方式：点击、长按、滑动均有效。长按视为每0.15秒一次连续点击；滑动划过多个泡泡时每个独立判定。</p>
 
-  <h2 class="section-title">3.3 详细功能说明</h2>
-
-  <h3 class="subsection-title">3.3.1 戳泡核心操作</h3>
-  <p>操作方式：点击、长按、滑动均有效。长按视为每0.15秒一次连续点击；滑动划过多个泡泡时每个独立判定。</p>
-
-  <h3 class="subsection-title">3.3.2 道具系统</h3>
-  <p>道具是戳泡的核心手段。所有道具均由玩家手动操作（鼠标点击/滑动），道具不自动戳泡——它们改变的是玩家点击的手感、视觉效果和收益方式。产出由泡泡纸等级决定，纯购买解锁，无前置条件。每个道具5级技能树。</p>
-  <p>随身听升至5级后解锁隐藏曲目。播放该曲目时，有低概率随机触发一段模糊的录音片段——像是某人不小心按下录音键留下的日常碎片：翻书声、窗外雨声、笔尖划过纸面的沙沙声、一段含糊的自言自语。内容隐晦，偏向对时间流逝和童年记忆的感叹，与游戏"从书桌出发"的叙事基调呼应。玩家需多次播放才有机会听全所有片段。</p>
-  <div class="table-wrapper">
-<table class="data-table ">
-<tr><th>序号</th><th>名称</th><th>攻击类型</th><th>成本</th><th>流派</th><th>视觉描述</th></tr>
-<tr><td>1</td><td>手指</td><td>手动</td><td>免费</td><td>手动操作</td><td>玩家手指点击泡泡</td></tr>
-<tr><td>2</td><td>缝衣针</td><td>手动</td><td>15</td><td>精准暴击</td><td>玩家手指变为缝衣针，点击扎向泡泡</td></tr>
-<tr><td>3</td><td>爆竹</td><td>被动触发</td><td>100</td><td>弹幕压制</td><td>泡泡中随机藏有爆竹，戳到即小范围爆炸</td></tr>
-<tr><td>4</td><td>随身听</td><td>—</td><td>500</td><td>辅助</td><td>桌面角落放一台小随身听，切换背景音乐</td></tr>
-<tr><td>5</td><td>弹球炮台</td><td>手动</td><td>1,000</td><td>弹幕压制</td><td>玩家点击发射弹球，弹跳于泡泡之间</td></tr>
-<tr><td>6</td><td>玩具赛车</td><td>手动</td><td>8,000</td><td>弹幕压制</td><td>玩家用手推动玩具赛车，轮胎碾过泡泡</td></tr>
-<tr><td>7</td><td>激光发射器</td><td>手动</td><td>50,000</td><td>精准暴击</td><td>玩家操控激光笔，光束扫过泡泡一排爆裂</td></tr>
-<tr><td>8</td><td>弹弓</td><td>手动</td><td>300,000</td><td>精准暴击</td><td>玩家拉开弹弓瞄准，松手石子飞出，"啪"一声脆响</td></tr>
-<tr><td>9</td><td>猫咪</td><td>持续自动</td><td>5,000,000</td><td>自动化</td><td>猫爪阴影在泡泡纸上游走，自动按压泡泡</td></tr>
-<tr><td>10</td><td>反物质湮灭器</td><td>冷却(60s)</td><td>500,000,000</td><td>大招爆破</td><td>手动触发：黑洞吸拢→全屏湮灭</td></tr>
-</table>
-</div>
-
-  <h3 class="subsection-title">3.3.3 泡泡类型系统</h3>
-  <p>泡泡类型决定每次戳破的解压值倍率。不同桌面下各类型泡泡的出现概率不同。</p>
-  <p>稀有提示：稀有泡泡以自身独特外观区分——银泡金属反光、金泡粒子环绕、彩虹泡渐变流动、暗黑泡暗光边缘、分裂泡翠绿分裂粒子、虚空泡引力透镜。虚空泡出现时伴随低音预警。</p>
-  <p>每种泡泡的出现概率可以用解压值单独升级。升级仅提升该类型泡泡的出现概率（从基础概率逐步提升至最大概率），倍率和特殊行为不变。所有桌面共享此升级效果，与桌面自身的泡泡分布偏移、泡泡纸"特殊泡泡率"升级三者乘法叠加。普通泡泡（透明泡、蓝色泡）不可升级——它们的概率随稀有泡概率提升而自然被挤压。</p>
-<div class="table-wrapper">
-<table class="data-table ">
-<tr><th>稀有度</th><th>名称</th><th>外观</th><th>倍率</th><th>基础概率</th><th>特殊行为</th></tr>
-<tr><td>普通</td><td>透明泡</td><td>半透明白色圆形</td><td>×1</td><td>72%</td><td>无</td></tr>
-<tr><td>普通</td><td>蓝色泡</td><td>淡蓝色</td><td>×2</td><td>20%</td><td>无</td></tr>
-<tr><td>稀有</td><td>银泡</td><td>银色金属光泽</td><td>×5</td><td>4%</td><td>无</td></tr>
-<tr><td>稀有</td><td>金泡</td><td>金色闪光+粒子环绕</td><td>×25</td><td>1.5%</td><td>戳破后在另一随机位置立即重生，玩家可追着连续点击</td></tr>
-<tr><td>史诗</td><td>彩虹泡</td><td>彩虹渐变流动+光晕</td><td>×100</td><td>0.3%</td><td>戳破后全屏泡泡短暂变彩虹色（8秒），期间任意泡泡倍率×10</td></tr>
-<tr><td>传说</td><td>暗黑泡</td><td>紫黑色+暗光边缘</td><td>×500</td><td>0.08%</td><td>缓慢逃离玩家点击位置，需追着点</td></tr>
-<tr><td>神话</td><td>分裂泡</td><td>翠绿色+分裂状粒子环绕</td><td>×2,500</td><td>0.03%</td><td>戳破后向周围随机位置分裂出6-8个新泡泡，分裂泡8秒后消失</td></tr>
-<tr><td>虚空</td><td>虚空泡</td><td>纯黑+引力透镜扭曲背景</td><td>×15,000</td><td>0.003%</td><td>戳破时黑洞吸入全屏泡泡，一键清屏</td></tr>
-</table>
-</div>
-<p style="margin-top:16px;"><strong>表：泡泡类型概率升级</strong></p>
-<div class="table-wrapper">
-<table class="data-table ">
-<tr><th>稀有度</th><th>名称</th><th>基础概率</th><th>最大概率</th><th>升级次数</th><th>单级费用</th><th>说明</th></tr>
-<tr><td>稀有</td><td>银泡</td><td>4%</td><td>8%</td><td>5级</td><td>1,000起 ×2.5/级</td><td>最先可升级的稀有泡，新手上路</td></tr>
-<tr><td>稀有</td><td>金泡</td><td>1.5%</td><td>4%</td><td>5级</td><td>5,000起 ×2.5/级</td><td>概率翻倍后追逐玩法更频繁</td></tr>
-<tr><td>史诗</td><td>彩虹泡</td><td>0.3%</td><td>1.2%</td><td>5级</td><td>50,000起 ×3.0/级</td><td>中期核心升级目标</td></tr>
-<tr><td>传说</td><td>暗黑泡</td><td>0.08%</td><td>0.4%</td><td>5级</td><td>500,000起 ×3.0/级</td><td>高投入高回报</td></tr>
-<tr><td>神话</td><td>分裂泡</td><td>0.03%</td><td>0.15%</td><td>5级</td><td>5,000,000起 ×4.0/级</td><td>分裂玩法频率质变</td></tr>
-<tr><td>虚空</td><td>虚空泡</td><td>0.003%</td><td>0.02%</td><td>5级</td><td>50,000,000起 ×5.0/级</td><td>终局目标，升满约1/5000</td></tr>
-</table>
-</div>
-
-  <h3 class="subsection-title">3.3.4 连锁爆炸系统</h3>
-  <p>戳破泡泡时产生圆形冲击波（基础半径=泡泡半径×1.5，约覆盖相邻一圈）。冲击波范围内的泡泡被波及炸开。若范围内有含爆竹的泡泡，爆竹爆炸产生新的冲击波继续向外扩散，形成链式反应。各道具可通过技能树独立提升爆炸范围。</p>
-  <p>每次连锁收益递增：收益 = 泡泡纸产出基数 × 泡泡类型倍率 × Combo倍率 × 连锁递增倍率。</p>
-  <p>视觉反馈：连锁10次以上"CHAIN!"白色大字；连锁30次以上"SUPER CHAIN!!"金色大字+屏幕边缘金光；连锁50次以上"MEGA CHAIN!!!"全屏震动+低音轰鸣；连锁清屏全屏闪白。</p>
-
-  <h3 class="subsection-title">3.3.5 Combo与狂热系统</h3>
-  <p>连续戳泡累积连击数。0.5秒内戳破下一个泡泡→连击数+1并重置计时器；超时→连击数归零。Combo倍率由当前连击数所在区间决定，连击越高倍率越大。</p>
-<div class="table-wrapper">
-<table class="data-table ">
-<tr><th>连击区间</th><th>Combo倍率</th><th>视觉效果</th></tr>
-<tr><td>0-19连击</td><td>×1</td><td>无特殊效果</td></tr>
-<tr><td>20-99连击</td><td>×2</td><td>屏幕边缘微光</td></tr>
-<tr><td>100-499连击</td><td>×3</td><td>泡泡微微发光</td></tr>
-<tr><td>500-999连击</td><td>×5</td><td>解压值数字变大变金色</td></tr>
-<tr><td>1000+连击</td><td>狂热模式</td><td>全屏暖色滤镜+音效激昂+全产出×10持续8秒</td></tr>
-</table>
-</div>
-
-  <p>狂热模式：全产出×10持续8秒，期间每戳破一个泡泡刷新计时器。结束后连击数保留不归零，狂热进入30秒冷却。冷却期间若连击数保持1000以上，冷却结束自动再次触发狂热。</p>
-<div class="table-wrapper">
-<table class="data-table ">
-<tr><th>升级项</th><th>效果</th><th>最大等级</th><th>说明</th></tr>
-<tr><td>计时器延长</td><td>Combo有效时间+0.3秒/级</td><td>5级（0.5s→2.0s）</td><td>降低断连风险</td></tr>
-<tr><td>倍率强化</td><td>各区间倍率+0.5/级</td><td>5级</td><td>Combo收益逐步放大</td></tr>
-<tr><td>狂热延长</td><td>狂热持续时间+2秒/级</td><td>5级（8s→18s）</td><td>狂热期戳更多泡泡</td></tr>
-<tr><td>冷却缩短</td><td>狂热冷却-2秒/级</td><td>5级（30s→20s）</td><td>更快再次进入狂热</td></tr>
-</table>
-</div>
-
-  <h3 class="subsection-title">3.3.6 泡泡纸</h3>
-  <p>泡泡纸是游戏的核心交互载体——每一张膜就是玩家戳泡泡的面板。可购买更换，初始为基础膜，购买更好的膜后自动替换。每张泡泡纸有3个固定属性。</p>
-  <p>基础膜每泡产出=10解压值（受泡泡类型倍率、Combo倍率等叠加）。除基础膜外，泡泡纸分为三个档位，同档位价格相同但属性侧重不同，玩家需根据流派做取舍。</p>
-  <p>同档位二选一：基数型单泡价值高，适合精准暴击流和大招爆破流；密度型泡泡数量多，适合弹幕压制流。全能型星辰膜兼顾三者，为终局目标。泡泡纸为消耗品——每张膜戳完后需购买新膜，更换膜型也需重新购买。</p>
-
-  <h3 class="subsection-title">3.3.7 桌面系统</h3>
-  <p>桌面系统取代传统增量游戏的"世界"概念。5张桌面沿主角人生轨迹递进——从童年的书桌到终局的宇宙台。每张桌面有不同的泡泡分布，搭配不同流派有不同效率。</p>
-  <p>桌面切换：已解锁的桌面可随时切换。切换后泡泡分布立即改变。桌面、泡泡纸、道具三者组合，构成玩家的策略搭配空间。</p>
-  <p>设计意图：桌面不是线性"通关"——玩家可根据当前流派选择最优桌面，也可自由尝试不同搭配。</p>
-  <p>各桌面的泡泡分布倾向暗含叙事影射，详见"七、隐含叙事设计——桌面影射"。</p>
-
-  <h3 class="subsection-title">3.3.8 成就系统</h3>
-  <p>共10个成就，每完成一个弹出通知。不设同类型重复成就（如不搞100/1000/10000三档戳泡数），每个成就代表一个有意义的行为节点。</p>
-  </section>
-
-  <!-- ═══ 四、美术需求 ═══ -->
-  <section id="art">
-  <h1 class="chapter-title">四、美术需求</h1>
-
-  <h2 class="section-title">4.1 整体风格</h2>
-  <p>干净明亮的像素风格（Pixel Art），线条清晰、色彩明快的现代像素美术。整体色调以浅蓝/白色为基础，泡泡为视觉焦点，氛围轻松愉快。</p>
-
-  <h2 class="section-title">4.2 桌面视觉</h2>
-  <h2 class="section-title">4.3 泡泡设计</h2>
-  <p>所有泡泡表面有缓慢光泽流动（周期2-3秒随机），光斑沿球面弧线滑动，模拟塑料膜在灯光下的自然反光。</p>
-
-  <h2 class="section-title">4.4 动画需求</h2>
-  <h2 class="section-title">4.5 音效需求</h2>
-
-  <h2 class="section-title">4.6 图标需求</h2>
-  <li>App图标：手指戳破金色泡泡，裂纹处透出彩虹光</li>
-  <li>功能按钮×4：道具 / 升级 / 换纸 / 设置</li>
-  <li>道具图标×10：手指/缝衣针/爆竹/随身听/弹球炮台/玩具赛车/激光发射器/弹弓/猫咪/反物质湮灭器</li>
-  <li>技能树节点图标×105：道具升级50节点 / 泡泡类型升级30节点 / Combo通用升级20节点 / 连锁升级5节点</li>
-  <li>桌面图标×5：书桌/课桌/办公桌/电脑桌/宇宙台</li>
-  <li>泡泡类型图标×8：图鉴展示用</li>
-  </section>
-
-  <!-- ═══ 五、程序与配置需求 ═══ -->
-  <section id="tech">
-  <h1 class="chapter-title">五、程序与配置需求</h1>
-
-  <h2 class="section-title">5.1 核心数据结构</h2>
-  <h2 class="section-title">5.2 关键算法</h2>
-  <h2 class="section-title">5.3 数据存储</h2>
-  <li>自动存档：每30秒保存到本地</li>
-  <li>手动存档：关闭/切换游戏时触发</li>
-  <li>存档版本号：便于后续数据结构迁移</li>
-
-  <h2 class="section-title">5.4 性能要求</h2>
-  <li>泡泡同时存在数量：30-200个，保证60fps流畅</li>
-  <li>大数运算使用专用库</li>
-  </section>
-
-  <!-- ═══ 六、关键数值配置表 ═══ -->
-  <section id="numbers">
-  <h1 class="chapter-title">六、关键数值配置表</h1>
-
-  <h2 class="section-title">6.1 道具数值总表</h2>
-<div class="table-wrapper">
-<table class="data-table ">
+<h3 class="subsection-title">3.3.2 道具系统</h3>
+<p>道具是戳泡的核心手段。所有道具均由玩家手动操作（鼠标点击/滑动），道具不自动戳泡——它们改变的是玩家点击的手感、视觉效果和收益方式。产出由泡泡纸等级决定，纯购买解锁，无前置条件。每个道具5级技能树。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_items.png" alt="道具系统 - 10种道具" loading="lazy"></div><p>随身听升至5级后解锁隐藏曲目。播放该曲目时，有低概率随机触发一段模糊的录音片段——像是某人不小心按下录音键留下的日常碎片：翻书声、窗外雨声、笔尖划过纸面的沙沙声、一段含糊的自言自语。内容隐晦，偏向对时间流逝和童年记忆的感叹，与游戏"从书桌出发"的叙事基调呼应。玩家需多次播放才有机会听全所有片段。</p><div class="table-wrapper"><table class="data-table">
 <tr><th>道具</th><th>①</th><th>②</th><th>③</th><th>④</th><th>⑤（终极）</th></tr>
 <tr><td>手指</td><td>范围扩大</td><td>双手操作</td><td>手动加成(+50%)</td><td>连击加成</td><td>划屏横扫
 （滑动划过路径上全泡戳破）</td></tr>
@@ -473,75 +175,167 @@
 （范围90%屏持续10秒）</td></tr>
 </table>
 </div>
+<h3 class="subsection-title">3.3.3 泡泡类型系统</h3>
+<p>泡泡类型决定每次戳破的解压值倍率。不同桌面下各类型泡泡的出现概率不同。</p>
+<p>稀有提示：稀有泡泡以自身独特外观区分——银泡金属反光、金泡粒子环绕、彩虹泡渐变流动、暗黑泡暗光边缘、分裂泡翠绿分裂粒子、虚空泡引力透镜。虚空泡出现时伴随低音预警。</p>
+<p>每种泡泡的出现概率可以用解压值单独升级。升级仅提升该类型泡泡的出现概率（从基础概率逐步提升至最大概率），倍率和特殊行为不变。所有桌面共享此升级效果，与桌面自身的泡泡分布偏移、泡泡纸"特殊泡泡率"升级三者乘法叠加。普通泡泡（透明泡、蓝色泡）不可升级——它们的概率随稀有泡概率提升而自然被挤压。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_bubbletypes.png" alt="泡泡类型图鉴" loading="lazy"></div><div class="table-wrapper"><table class="data-table">
+<tr><th>稀有度</th><th>名称</th><th>外观</th><th>倍率</th><th>基础概率</th><th>特殊行为</th></tr>
+<tr><td>普通</td><td>透明泡</td><td>半透明白色圆形</td><td>×1</td><td>72%</td><td>无</td></tr>
+<tr><td>普通</td><td>蓝色泡</td><td>淡蓝色</td><td>×2</td><td>20%</td><td>无</td></tr>
+<tr><td>稀有</td><td>银泡</td><td>银色金属光泽</td><td>×5</td><td>4%</td><td>无</td></tr>
+<tr><td>稀有</td><td>金泡</td><td>金色闪光+粒子环绕</td><td>×25</td><td>1.5%</td><td>戳破后在另一随机位置立即重生，玩家可追着连续点击</td></tr>
+<tr><td>史诗</td><td>彩虹泡</td><td>彩虹渐变流动+光晕</td><td>×100</td><td>0.3%</td><td>戳破后全屏泡泡短暂变彩虹色（8秒），期间任意泡泡倍率×10</td></tr>
+<tr><td>传说</td><td>暗黑泡</td><td>紫黑色+暗光边缘</td><td>×500</td><td>0.08%</td><td>缓慢逃离玩家点击位置，需追着点</td></tr>
+<tr><td>神话</td><td>分裂泡</td><td>翠绿色+分裂状粒子环绕</td><td>×2,500</td><td>0.03%</td><td>戳破后向周围随机位置分裂出6-8个新泡泡，分裂泡8秒后消失</td></tr>
+<tr><td>虚空</td><td>虚空泡</td><td>纯黑+引力透镜扭曲背景</td><td>×15,000</td><td>0.003%</td><td>戳破时黑洞吸入全屏泡泡，一键清屏</td></tr>
+</table>
+</div><p style="margin-top:16px"><strong>表：泡泡类型概率升级</strong></p><div class="table-wrapper"><table class="data-table">
+<tr><th>稀有度</th><th>名称</th><th>基础概率</th><th>最大概率</th><th>升级次数</th><th>单级费用</th><th>说明</th></tr>
+<tr><td>稀有</td><td>银泡</td><td>4%</td><td>8%</td><td>5级</td><td>1,000起 ×2.5/级</td><td>最先可升级的稀有泡，新手上路</td></tr>
+<tr><td>稀有</td><td>金泡</td><td>1.5%</td><td>4%</td><td>5级</td><td>5,000起 ×2.5/级</td><td>概率翻倍后追逐玩法更频繁</td></tr>
+<tr><td>史诗</td><td>彩虹泡</td><td>0.3%</td><td>1.2%</td><td>5级</td><td>50,000起 ×3.0/级</td><td>中期核心升级目标</td></tr>
+<tr><td>传说</td><td>暗黑泡</td><td>0.08%</td><td>0.4%</td><td>5级</td><td>500,000起 ×3.0/级</td><td>高投入高回报</td></tr>
+<tr><td>神话</td><td>分裂泡</td><td>0.03%</td><td>0.15%</td><td>5级</td><td>5,000,000起 ×4.0/级</td><td>分裂玩法频率质变</td></tr>
+<tr><td>虚空</td><td>虚空泡</td><td>0.003%</td><td>0.02%</td><td>5级</td><td>50,000,000起 ×5.0/级</td><td>终局目标，升满约1/5000</td></tr>
+</table>
+</div>
+<h3 class="subsection-title">3.3.4 连锁爆炸系统</h3>
+<p>戳破泡泡时产生圆形冲击波（基础半径=泡泡半径×1.5，约覆盖相邻一圈）。冲击波范围内的泡泡被波及炸开。若范围内有含爆竹的泡泡，爆竹爆炸产生新的冲击波继续向外扩散，形成链式反应。各道具可通过技能树独立提升爆炸范围。</p>
+<p>每次连锁收益递增：收益 = 泡泡纸产出基数 × 泡泡类型倍率 × Combo倍率 × 连锁递增倍率。</p>
+<p>视觉反馈：连锁10次以上"CHAIN!"白色大字；连锁30次以上"SUPER CHAIN!!"金色大字+屏幕边缘金光；连锁50次以上"MEGA CHAIN!!!"全屏震动+低音轰鸣；连锁清屏全屏闪白。</p>
 
-  <h2 class="section-title">6.2 泡泡类型概率</h2>
-<p style="margin-top:16px;">说明：偏移值=该桌面下该泡泡出现概率的倍率。例如课桌的银泡概率=基础4%×2.0=8%。桌面偏移、单类型升级、泡泡纸特殊泡泡率三者乘法叠加。</p>
+<h3 class="subsection-title">3.3.5 Combo与狂热系统</h3>
+<p>连续戳泡累积连击数。0.5秒内戳破下一个泡泡→连击数+1并重置计时器；超时→连击数归零。Combo倍率由当前连击数所在区间决定，连击越高倍率越大。</p>
+<div class="table-wrapper"><table class="data-table">
+<tr><th>连击区间</th><th>Combo倍率</th><th>视觉效果</th></tr>
+<tr><td>0-19连击</td><td>×1</td><td>无特殊效果</td></tr>
+<tr><td>20-99连击</td><td>×2</td><td>屏幕边缘微光</td></tr>
+<tr><td>100-499连击</td><td>×3</td><td>泡泡微微发光</td></tr>
+<tr><td>500-999连击</td><td>×5</td><td>解压值数字变大变金色</td></tr>
+<tr><td>1000+连击</td><td>狂热模式</td><td>全屏暖色滤镜+音效激昂+全产出×10持续8秒</td></tr>
+</table>
+</div><p>狂热模式：全产出×10持续8秒，期间每戳破一个泡泡刷新计时器。结束后连击数保留不归零，狂热进入30秒冷却。冷却期间若连击数保持1000以上，冷却结束自动再次触发狂热。</p><div class="table-wrapper"><table class="data-table">
+<tr><th>升级项</th><th>效果</th><th>最大等级</th><th>说明</th></tr>
+<tr><td>计时器延长</td><td>Combo有效时间+0.3秒/级</td><td>5级（0.5s→2.0s）</td><td>降低断连风险</td></tr>
+<tr><td>倍率强化</td><td>各区间倍率+0.5/级</td><td>5级</td><td>Combo收益逐步放大</td></tr>
+<tr><td>狂热延长</td><td>狂热持续时间+2秒/级</td><td>5级（8s→18s）</td><td>狂热期戳更多泡泡</td></tr>
+<tr><td>冷却缩短</td><td>狂热冷却-2秒/级</td><td>5级（30s→20s）</td><td>更快再次进入狂热</td></tr>
+</table>
+</div>
+<h3 class="subsection-title">3.3.6 泡泡纸</h3>
+<p>泡泡纸是游戏的核心交互载体——每一张膜就是玩家戳泡泡的面板。可购买更换，初始为基础膜，购买更好的膜后自动替换。每张泡泡纸有3个固定属性。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_poppaper.png" alt="泡泡纸材质对比" loading="lazy"></div><p>基础膜每泡产出=10解压值（受泡泡类型倍率、Combo倍率等叠加）。除基础膜外，泡泡纸分为三个档位，同档位价格相同但属性侧重不同，玩家需根据流派做取舍。</p><p>同档位二选一：基数型单泡价值高，适合精准暴击流和大招爆破流；密度型泡泡数量多，适合弹幕压制流。全能型星辰膜兼顾三者，为终局目标。泡泡纸为消耗品——每张膜戳完后需购买新膜，更换膜型也需重新购买。</p>
+<h3 class="subsection-title">3.3.7 桌面系统</h3>
+<p>桌面系统取代传统增量游戏的"世界"概念。5张桌面沿主角人生轨迹递进——从童年的书桌到终局的宇宙台。每张桌面有不同的泡泡分布，搭配不同流派有不同效率。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_desks.png" alt="5张桌面" loading="lazy"></div><p>桌面切换：已解锁的桌面可随时切换。切换后泡泡分布立即改变。桌面、泡泡纸、道具三者组合，构成玩家的策略搭配空间。</p><p>设计意图：桌面不是线性"通关"——玩家可根据当前流派选择最优桌面，也可自由尝试不同搭配。</p><p>各桌面的泡泡分布倾向暗含叙事影射，详见"七、隐含叙事设计——桌面影射"。</p>
+<h3 class="subsection-title">3.3.8 成就系统</h3>
+<p>共10个成就，每完成一个弹出通知。不设同类型重复成就（如不搞100/1000/10000三档戳泡数），每个成就代表一个有意义的行为节点。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_achievements.png" alt="成就系统" loading="lazy"></div>
+</section>
 
-  <h2 class="section-title">6.3 桌面数值配置</h2>
-  <h2 class="section-title">6.4 泡泡纸递进节奏</h2>
+<!-- ═══ 四、美术需求 ═══ -->
+<section id="art">
+<h1 class="chapter-title">四、美术需求</h1>
 
-  <h2 class="section-title">6.5 泡泡纸数值总表</h2>
-  <p>基础膜每泡=10解压值。同档位二选一，已购膜为消耗品，更换需重新购买。</p>
-  </section>
+<h2 class="section-title">4.1 整体风格</h2>
+<p>干净明亮的像素风格（Pixel Art），线条清晰、色彩明快的现代像素美术。整体色调以浅蓝/白色为基础，泡泡为视觉焦点，氛围轻松愉快。</p>
 
-  <!-- ═══ 七、隐含叙事设计 ═══ -->
-  <section id="narrative">
-  <h1 class="chapter-title">七、隐含叙事设计</h1>
-  <p>《泡泡经济》不设过场动画与剧情文本。主角无名、无形象、无年龄标记。叙事通过主角在戳泡间隙的只言片语完成——玩家从碎片中自行拼凑出一个人的完整人生。</p>
-  <p>叙事由五条触发线交叠：道具解锁回溯过去，解压值里程碑标记当下，换泡泡纸标记进度，通关触发终章，二周目触发回响。此外，各桌面的泡泡分布倾向也暗含人生阶段的影射。每个碎片独立成立——单独看到一句也成立。台词始终白描，不煽情、不说教。</p>
+<h2 class="section-title">4.2 桌面视觉</h2>
+<h2 class="section-title">4.3 泡泡设计</h2>
+<p>所有泡泡表面有缓慢光泽流动（周期2-3秒随机），光斑沿球面弧线滑动，模拟塑料膜在灯光下的自然反光。</p>
 
-  <h2 class="section-title">7.1 道具线 —— 解锁道具时触发（共10条）</h2>
-  <h2 class="section-title">7.2 解压值线 —— 累计达阈值时触发（共7条）</h2>
-  <h2 class="section-title">7.3 换泡泡纸线（共2条）</h2>
-  <h2 class="section-title">7.4 通关线（共2条）</h2>
-  <h2 class="section-title">7.5 二周目线（共2条）</h2>
-  <h2 class="section-title">7.6 人生弧线总览</h2>
-  <h2 class="section-title">7.7 桌面影射</h2>
-  <p>每张桌面的泡泡分布倾向暗中呼应主角所处人生阶段的心境。不做显性说教，仅作为氛围基调融入桌面美术和稀有泡的出场节奏。</p>
-  </section>
+<h2 class="section-title">4.4 动画需求</h2>
+<h2 class="section-title">4.5 音效需求</h2>
 
-  <!-- ═══ 用户体验流程图 ═══ -->
-  <section id="flow">
-  <h1 class="chapter-title">附录：用户体验流程图</h1>
-  <p>以下为游戏的完整用户体验流程图，展示从首次进入 → 核心循环 → 进阶节点 → 终局的完整路径。可缩放、可拖拽查看。</p>
-  <iframe class="diagram-frame" src="flow.html" title="用户体验流程图"></iframe>
-  </section>
+<h2 class="section-title">4.6 图标需求</h2>
+<li>App图标：手指戳破金色泡泡，裂纹处透出彩虹光</li>
+<li>功能按钮×4：道具 / 升级 / 换纸 / 设置</li>
+<li>道具图标×10：手指/缝衣针/爆竹/随身听/弹球炮台/玩具赛车/激光发射器/弹弓/猫咪/反物质湮灭器</li>
+<li>技能树节点图标×105：道具升级50节点 / 泡泡类型升级30节点 / Combo通用升级20节点 / 连锁升级5节点</li>
+<li>桌面图标×5：书桌/课桌/办公桌/电脑桌/宇宙台</li>
+<li>泡泡类型图标×8：图鉴展示用</li>
+</section>
 
-  <!-- ═══ 界面预览 ═══ -->
-  <section id="preview">
-  <h1 class="chapter-title">附录：界面概念图</h1>
-  <p>以下为AI辅助生成的概念界面图，用于视觉风格探索和团队沟通。</p>
+<!-- ═══ 五、程序与配置需求 ═══ -->
+<section id="tech">
+<h1 class="chapter-title">五、程序与配置需求</h1>
 
-  <h2 class="section-title">游玩主界面</h2>
-  <img class="content-image" src="images/mainui.png" alt="游玩主界面" loading="lazy">
+<h2 class="section-title">5.1 核心数据结构</h2>
+<h2 class="section-title">5.2 关键算法</h2>
+<h2 class="section-title">5.3 数据存储</h2>
+<li>自动存档：每30秒保存到本地</li>
+<li>手动存档：关闭/切换游戏时触发</li>
+<li>存档版本号：便于后续数据结构迁移</li>
 
-  <h2 class="section-title">界面布局框图</h2>
-  <img class="content-image" src="images/layout.png" alt="界面布局框图" loading="lazy">
-  </section>
+<h2 class="section-title">5.4 性能要求</h2>
+<li>泡泡同时存在数量：30-200个，保证60fps流畅</li>
+<li>大数运算使用专用库</li>
+</section>
 
-  <!-- ═══ VISIT COUNTER ═══ -->
-  <div class="visit-counter">
-    <span class="counter-num" id="visit-count">—</span>
-    <span>页面访问次数</span>
-  </div>
+<!-- ═══ 六、关键数值配置表 ═══ -->
+<section id="numbers">
+<h1 class="chapter-title">六、关键数值配置表</h1>
+
+<h2 class="section-title">6.1 道具数值总表</h2>
+<div class="table-wrapper"><table class="data-table">
+<tr><th>序号</th><th>名称</th><th>攻击类型</th><th>成本</th><th>流派</th><th>视觉描述</th></tr>
+<tr><td>1</td><td>手指</td><td>手动</td><td>免费</td><td>手动操作</td><td>玩家手指点击泡泡</td></tr>
+<tr><td>2</td><td>缝衣针</td><td>手动</td><td>15</td><td>精准暴击</td><td>玩家手指变为缝衣针，点击扎向泡泡</td></tr>
+<tr><td>3</td><td>爆竹</td><td>被动触发</td><td>100</td><td>弹幕压制</td><td>泡泡中随机藏有爆竹，戳到即小范围爆炸</td></tr>
+<tr><td>4</td><td>随身听</td><td>—</td><td>500</td><td>辅助</td><td>桌面角落放一台小随身听，切换背景音乐</td></tr>
+<tr><td>5</td><td>弹球炮台</td><td>手动</td><td>1,000</td><td>弹幕压制</td><td>玩家点击发射弹球，弹跳于泡泡之间</td></tr>
+<tr><td>6</td><td>玩具赛车</td><td>手动</td><td>8,000</td><td>弹幕压制</td><td>玩家用手推动玩具赛车，轮胎碾过泡泡</td></tr>
+<tr><td>7</td><td>激光发射器</td><td>手动</td><td>50,000</td><td>精准暴击</td><td>玩家操控激光笔，光束扫过泡泡一排爆裂</td></tr>
+<tr><td>8</td><td>弹弓</td><td>手动</td><td>300,000</td><td>精准暴击</td><td>玩家拉开弹弓瞄准，松手石子飞出，"啪"一声脆响</td></tr>
+<tr><td>9</td><td>猫咪</td><td>持续自动</td><td>5,000,000</td><td>自动化</td><td>猫爪阴影在泡泡纸上游走，自动按压泡泡</td></tr>
+<tr><td>10</td><td>反物质湮灭器</td><td>冷却(60s)</td><td>500,000,000</td><td>大招爆破</td><td>手动触发：黑洞吸拢→全屏湮灭</td></tr>
+</table>
+</div>
+<h2 class="section-title">6.2 泡泡类型概率</h2>
+<p>说明：偏移值=该桌面下该泡泡出现概率的倍率。例如课桌的银泡概率=基础4%×2.0=8%。桌面偏移、单类型升级、泡泡纸特殊泡泡率三者乘法叠加。</p>
+
+<h2 class="section-title">6.3 桌面数值配置</h2>
+<h2 class="section-title">6.4 泡泡纸递进节奏</h2>
+
+<h2 class="section-title">6.5 泡泡纸数值总表</h2>
+<p>基础膜每泡=10解压值。同档位二选一，已购膜为消耗品，更换需重新购买。</p>
+</section>
+
+<!-- ═══ 七、隐含叙事设计 ═══ -->
+<section id="narrative">
+<h1 class="chapter-title">七、隐含叙事设计</h1>
+<p>《泡泡经济》不设过场动画与剧情文本。主角无名、无形象、无年龄标记。叙事通过主角在戳泡间隙的只言片语完成——玩家从碎片中自行拼凑出一个人的完整人生。</p>
+<p>叙事由五条触发线交叠：道具解锁回溯过去，解压值里程碑标记当下，换泡泡纸标记进度，通关触发终章，二周目触发回响。此外，各桌面的泡泡分布倾向也暗含人生阶段的影射。每个碎片独立成立——单独看到一句也成立。台词始终白描，不煽情、不说教。</p>
+<div class="img-wrapper"><img class="content-image" src="images/ui_narrative.png" alt="隐含叙事台词总览" loading="lazy"></div>
+<h2 class="section-title">7.1 道具线 —— 解锁道具时触发（共10条）</h2>
+<h2 class="section-title">7.2 解压值线 —— 累计达阈值时触发（共7条）</h2>
+<h2 class="section-title">7.3 换泡泡纸线（共2条）</h2>
+<h2 class="section-title">7.4 通关线（共2条）</h2>
+<h2 class="section-title">7.5 二周目线（共2条）</h2>
+<h2 class="section-title">7.6 人生弧线总览</h2>
+<h2 class="section-title">7.7 桌面影射</h2>
+<p>每张桌面的泡泡分布倾向暗中呼应主角所处人生阶段的心境。不做显性说教，仅作为氛围基调融入桌面美术和稀有泡的出场节奏。</p>
+</section>
+
+<!-- ═══ COUNTER ═══ -->
+<div class="visit-counter">
+<span class="counter-num" id="visit-count">—</span>
+<span>页面访问次数</span>
+</div>
 
 </main>
 
 <script>
-// Visit counter using countapi.xyz (free, no signup)
-const NAMESPACE = 'paopao-economy';
-const KEY = 'visits';
-
-async function updateCounter() {
-  try {
-    const resp = await fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${KEY}`);
-    const data = await resp.json();
-    document.getElementById('visit-count').textContent = data.value.toLocaleString();
-  } catch(e) {
-    document.getElementById('visit-count').textContent = '···';
-  }
+(async function(){
+try{
+const r=await fetch('https://api.countapi.xyz/hit/paopao-economy/visits');
+const d=await r.json();
+document.getElementById('visit-count').textContent=d.value.toLocaleString();
+}catch(e){
+document.getElementById('visit-count').textContent='···';
 }
-updateCounter();
+})();
 </script>
 
 </body>
