@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>泡泡经济 用户体验流程图</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#f0f1f3; font-family:'Microsoft YaHei',sans-serif; display:flex; justify-content:center; }
+  .canvas { position:relative; width:1200px; height:860px; background:white; margin:16px 0; border-radius:10px; box-shadow:0 2px 16px rgba(0,0,0,0.06); overflow:hidden; }
+
+  .title { position:absolute; top:20px; left:0; right:0; text-align:center; font-size:22px; font-weight:bold; color:#1a1a2e; pointer-events:none; }
+  .subtitle { position:absolute; top:50px; left:0; right:0; text-align:center; font-size:12px; color:#aaa; pointer-events:none; }
+
+  .node {
+    position:absolute; display:flex; align-items:center; justify-content:center;
+    text-align:center; border-radius:10px; line-height:1.5; font-weight:bold; z-index:2;
+    box-shadow:0 1px 4px rgba(0,0,0,0.06);
+  }
+  .nd-entry  { background:#f0f4f8; border:2.2px solid #2c3e50; color:#2c3e50; }
+  .nd-start  { background:#d4e6f1; border:2.5px solid #1a5276; color:#1a5276; }
+  .nd-core   { background:#d1f2eb; border:2.2px solid #0e6655; color:#0e6655; }
+  .nd-hub    { background:#2c3e50; border:2.5px solid #1a252f; color:white; }
+  .nd-upg    { background:#e8daef; border:2.2px solid #6c3483; color:#6c3483; }
+  .nd-mile   { background:#fdebd0; border:2px solid #b9770e; color:#b9770e; }
+  .nd-end    { background:#1a1a2e; border:2.5px solid #0d0d1a; color:#f0c040; }
+
+  svg { position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+
+  .elabel {
+    position:absolute; font-size:11px; z-index:3; text-align:center;
+    background:rgba(255,255,255,0.92); padding:2px 6px; border-radius:4px;
+    pointer-events:none; white-space:nowrap;
+  }
+  .elabel-sm { font-size:9.5px; color:#777; }
+  .elabel-lg { font-size:12px; font-weight:bold; }
+
+  .legend { position:absolute; bottom:16px; left:0; right:0; display:flex; justify-content:center; gap:24px; font-size:11px; color:#777; z-index:5; }
+  .legend span { display:flex; align-items:center; gap:5px; }
+  .legend .dot { width:10px; height:10px; border-radius:2px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <div class="title">泡泡经济 — 用户体验流程图</div>
+  <div class="subtitle">核心循环：戳泡 → 解压值 → 升级 → 更强戳泡。循环往复，螺旋上升。</div>
+
+  <!-- ═══ PHASE 0: ENTRY (top center) ═══ -->
+  <div class="node nd-entry" style="left:428px; top:76px; width:130px; height:42px; font-size:13px;">首次进入游戏</div>
+  <div class="node nd-start" style="left:600px; top:76px; width:130px; height:42px; font-size:13px;">标题界面</div>
+
+  <!-- ═══ CORE LOOP: 4 nodes in a diamond ═══ -->
+  <!-- LEFT: 戳泡操作 -->
+  <div class="node nd-core" style="left:72px; top:290px; width:170px; height:100px; font-size:14px;">
+    戳泡操作<br>
+    <span style="font-weight:normal;font-size:10.5px;">点击·长按·滑动<br>戳破泡泡纸上的泡泡</span>
+  </div>
+
+  <!-- BOTTOM: 解压值 (hub) -->
+  <div class="node nd-hub" style="left:490px; top:520px; width:180px; height:56px; font-size:15px;">
+    获得解压值
+  </div>
+
+  <!-- RIGHT: 升级系统 -->
+  <div class="node nd-upg" style="left:920px; top:290px; width:195px; height:100px; font-size:14px;">
+    升级与强化<br>
+    <span style="font-weight:normal;font-size:10.5px;">购买道具 · 升级泡泡概率<br>升级Combo · 购买泡泡纸</span>
+  </div>
+
+  <!-- TOP: 更强戳泡 -->
+  <div class="node nd-core" style="left:490px; top:160px; width:180px; height:56px; font-size:14px;">
+    戳泡能力增强
+  </div>
+
+  <!-- ═══ SIDE: Enhancement detail boxes ═══ -->
+  <div class="node nd-core" style="left:72px; top:440px; width:170px; height:52px; font-size:11px;">
+    <span style="font-weight:normal;">连锁爆炸波及相邻泡泡<br>Combo连击倍率叠加<br>狂热模式全产出×10</span>
+  </div>
+
+  <div class="node nd-upg" style="left:920px; top:440px; width:195px; height:52px; font-size:11px;">
+    <span style="font-weight:normal;">10种道具·5大流派<br>8级泡泡稀有度<br>7型泡泡纸·5张桌面</span>
+  </div>
+
+  <!-- ═══ PROGRESSION MILESTONES ═══ -->
+  <div class="node nd-mile" style="left:280px; top:650px; width:160px; height:56px; font-size:13px;">
+    解锁新桌面<br><span style="font-weight:normal;font-size:10.5px;">书桌→课桌→办公桌<br>→电脑桌→宇宙台</span>
+  </div>
+
+  <div class="node nd-mile" style="left:490px; top:650px; width:180px; height:56px; font-size:13px;">
+    换泡泡纸 · 触发剧情<br><span style="font-weight:normal;font-size:10.5px;">轻量叙事碎片<br>拼凑主角人生</span>
+  </div>
+
+  <div class="node nd-mile" style="left:720px; top:650px; width:160px; height:56px; font-size:13px;">
+    解锁成就<br><span style="font-weight:normal;font-size:10.5px;">10个里程碑节点<br>标记关键行为</span>
+  </div>
+
+  <!-- ═══ ENDGAME ═══ -->
+  <div class="node nd-end" style="left:460px; top:760px; width:240px; height:48px; font-size:14px;">
+    终局：星辰膜 + 宇宙台 + 全成就
+  </div>
+
+  <!-- ═══ Edge Labels ═══ -->
+  <!-- Entry labels -->
+  <div class="elabel elabel-sm" style="left:563px; top:88px; color:#2c3e50;">→</div>
+
+  <!-- Core loop labels -->
+  <div class="elabel elabel-lg" style="left:210px; top:220px; color:#0e6655;">↓ 产出解压值</div>
+  <div class="elabel elabel-lg" style="left:555px; top:240px; color:#0e6655;">↓ 提升戳泡效率</div>
+  <div class="elabel elabel-lg" style="left:755px; top:220px; color:#0e6655;">↓ 用于升级</div>
+  <div class="elabel elabel-lg" style="left:555px; top:460px; color:#0e6655;">↑ 购买/强化</div>
+
+  <!-- Enhancement labels -->
+  <div class="elabel elabel-sm" style="left:210px; top:410px; color:#0e6655;">连锁+Combo放大收益</div>
+  <div class="elabel elabel-sm" style="left:775px; top:410px; color:#6c3483;">多样化升级路径</div>
+
+  <!-- Progression labels -->
+  <div class="elabel elabel-sm" style="left:360px; top:620px; color:#b9770e;">解压值达标解锁</div>
+  <div class="elabel elabel-sm" style="left:570px; top:620px; color:#b9770e;">每张膜戳完触发</div>
+  <div class="elabel elabel-sm" style="left:800px; top:620px; color:#b9770e;">行为数据驱动</div>
+
+  <!-- ═══ LEGEND ═══ -->
+  <div class="legend">
+    <span><span class="dot" style="background:#2c3e50;"></span> 入口</span>
+    <span><span class="dot" style="background:#1a5276;"></span> 启动</span>
+    <span><span class="dot" style="background:#0e6655;"></span> 核心循环</span>
+    <span><span class="dot" style="background:#6c3483;"></span> 升级路径</span>
+    <span><span class="dot" style="background:#b9770e;"></span> 进阶节点</span>
+    <span><span class="dot" style="background:#f0c040;"></span> 终局</span>
+  </div>
+
+  <!-- ═══ SVG ARROWS ═══ -->
+  <svg id="svg"></svg>
+</div>
+
+<script>
+const svg = document.getElementById('svg');
+const NS = 'http://www.w3.org/2000/svg';
+
+function defArrow(id, color) {
+  const m = document.createElementNS(NS, 'marker');
+  m.setAttribute('id', id);
+  m.setAttribute('markerWidth', '8');
+  m.setAttribute('markerHeight', '6');
+  m.setAttribute('refX', '8');
+  m.setAttribute('refY', '3');
+  m.setAttribute('orient', 'auto');
+  const p = document.createElementNS(NS, 'polygon');
+  p.setAttribute('points', '0 0, 8 3, 0 6');
+  p.setAttribute('fill', color);
+  m.appendChild(p);
+  svg.appendChild(m);
+}
+
+defArrow('a-dark',    '#2c3e50');
+defArrow('a-blue',    '#1a5276');
+defArrow('a-green',   '#0e6655');
+defArrow('a-purple',  '#6c3483');
+defArrow('a-orange',  '#b9770e');
+defArrow('a-gold',    '#f0c040');
+defArrow('a-gray',    '#aaa');
+
+function arrow(x1, y1, x2, y2, color, width, dashed, marker) {
+  const l = document.createElementNS(NS, 'line');
+  l.setAttribute('x1', x1); l.setAttribute('y1', y1);
+  l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+  l.setAttribute('stroke', color);
+  l.setAttribute('stroke-width', width);
+  if (dashed) l.setAttribute('stroke-dasharray', '7,5');
+  if (marker) l.setAttribute('marker-end', 'url(#' + marker + ')');
+  svg.appendChild(l);
+}
+
+function curve(x1, y1, x2, y2, cx, cy, color, width, dashed, marker) {
+  const p = document.createElementNS(NS, 'path');
+  const d = 'M ' + x1 + ' ' + y1 + ' Q ' + cx + ' ' + cy + ', ' + x2 + ' ' + y2;
+  p.setAttribute('d', d);
+  p.setAttribute('stroke', color);
+  p.setAttribute('stroke-width', width);
+  p.setAttribute('fill', 'none');
+  if (dashed) p.setAttribute('stroke-dasharray', '7,5');
+  if (marker) p.setAttribute('marker-end', 'url(#' + marker + ')');
+  svg.appendChild(p);
+}
+
+// ═══ ENTRY PATH ═══
+// 首次进入(493,97) → 标题界面(665,97)
+arrow(558, 97, 600, 97, '#2c3e50', 1.8, false, 'a-dark');
+// 标题界面(665,118) → 戳泡能力增强/开始游戏
+curve(665, 118, 580, 160, 665, 140, '#1a5276', 2, false, 'a-blue');
+
+// ═══ CORE LOOP (diamond cycle) ═══
+// 戳泡能力增强(580,188) → 戳泡操作(157,290)
+curve(530, 188, 200, 290, 350, 220, '#0e6655', 2.2, false, 'a-green');
+
+// 戳泡操作(157,340) → 获得解压值(580,520)
+curve(200, 360, 520, 520, 300, 450, '#0e6655', 2.2, false, 'a-green');
+
+// 获得解压值(620,548) → 升级与强化(1017,340)
+curve(660, 548, 960, 360, 780, 470, '#6c3483', 2.2, false, 'a-purple');
+
+// 升级与强化(920,290) → 戳泡能力增强(580,188)
+curve(880, 270, 630, 188, 750, 210, '#0e6655', 2.2, false, 'a-green');
+
+// ═══ ENHANCEMENT DETAILS ═══
+// 戳泡操作 ↓ → 连锁+Combo detail
+arrow(157, 390, 157, 438, '#0e6655', 1.3, true, 'a-green');
+// 升级与强化 ↓ → 升级路径detail
+arrow(1017, 390, 1017, 438, '#6c3483', 1.3, true, 'a-purple');
+
+// ═══ CORE → PROGRESSION ═══
+// 解压值(520,548) → 解锁桌面(360,650)
+curve(520, 570, 380, 648, 420, 615, '#b9770e', 1.5, true, 'a-orange');
+// 戳泡操作(200,370) → 换泡泡纸(580,650)
+curve(200, 500, 520, 650, 300, 590, '#b9770e', 1.5, true, 'a-orange');
+// 升级(960,360) → 成就(800,650)
+curve(960, 380, 830, 648, 900, 530, '#b9770e', 1.5, true, 'a-orange');
+
+// ═══ PROGRESSION ↓ ═══
+arrow(360, 706, 520, 760, '#b9770e', 1.3, true, 'a-orange');
+arrow(580, 706, 560, 760, '#b9770e', 1.3, true, 'a-orange');
+arrow(800, 706, 600, 760, '#b9770e', 1.3, true, 'a-orange');
+</script>
+</body>
+</html>
